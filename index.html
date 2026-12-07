@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Marinho Cargo: transporte rodoviário de cargas refrigeradas, congeladas e climatizadas em carga fechada. Base em Recife/PE.">
+<link rel="icon" type="image/png" href="assets/img/logo.png">
+<title>Marinho Cargo · Transporte rodoviário refrigerado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1E2A78;--navy-d:#141C55;--blue:#0069B1;--ice:#E8F4FC;--red:#BA4631;--red-d:#9E3A28;
+  --ink:#141733;--text:#454A63;--mute:#7A7F96;--line:#E4E7EF;--bg:#FFFFFF;--bg-2:#F4F6FA;
+  --r:10px;--shadow:0 24px 60px -28px rgba(20,28,85,.35);--w:1240px;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--sans);color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3,h4{color:var(--ink);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+.wrap{width:min(var(--w),100% - 40px);margin-inline:auto}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.kick::before{content:"";width:22px;height:3px;background:var(--red);border-radius:2px}
+.sec{padding:clamp(70px,9vw,120px) 0}
+.sec.gray{background:var(--bg-2)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.sh h2{font-size:clamp(30px,3.6vw,46px);margin-top:12px;max-width:680px}
+.sh p{max-width:460px;color:var(--mute);font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:8px;font-weight:700;font-size:15px;transition:transform .2s,background .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 14px 30px -14px rgba(186,70,49,.8)}.btn.red:hover{background:var(--red-d)}
+.btn.navy{background:var(--navy);color:#fff}.btn.navy:hover{background:var(--navy-d)}
+.btn.line{border:1.5px solid var(--navy);color:var(--navy)}.btn.line:hover{background:var(--navy);color:#fff}
+.btn.wline{border:1.5px solid rgba(255,255,255,.7);color:#fff}.btn.wline:hover{background:#fff;color:var(--navy)}
+.btn svg{width:18px;height:18px}
+.link{font-weight:700;color:var(--blue);display:inline-flex;gap:8px;align-items:center}
+.link:hover{gap:12px}.link{transition:gap .2s}
+
+/* tags */
+.swap{position:absolute;z-index:6;left:12px;top:12px;background:#FFD84A;color:#111;font:700 10px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;border-radius:4px;pointer-events:none;white-space:nowrap}
+body.tags [data-gen]{outline:2px dashed #F2B705;outline-offset:3px;border-radius:3px}
+body:not(.tags) .swap{display:none}
+.tagtoggle{position:fixed;left:18px;bottom:18px;z-index:90;background:#FFD84A;color:#111;padding:9px 12px;border-radius:6px;font-size:12px;font-weight:700;box-shadow:0 8px 20px -8px rgba(0,0,0,.3)}
+body:not(.tags) .tagtoggle{background:#fff;color:var(--mute);border:1px solid var(--line)}
+
+/* topbar + header */
+.topbar{background:var(--navy-d);color:#C9CEEA;font-size:13px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:40px;gap:20px}
+.topbar .l{display:flex;gap:22px}.topbar a:hover{color:#fff}
+.topbar .l span{display:flex;align-items:center;gap:7px}
+.topbar .l i{width:7px;height:7px;border-radius:50%;background:#41D17A}
+@media (max-width:760px){.topbar .l span:nth-child(n+2){display:none}}
+.hdr{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);transition:box-shadow .3s}
+.hdr.sc{box-shadow:0 10px 30px -18px rgba(20,28,85,.35)}
+.hdr .wrap{display:flex;align-items:center;gap:30px;height:82px}
+.logo img{height:40px;width:auto}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:10px 14px;font-weight:600;font-size:15px;color:var(--ink);border-radius:6px;position:relative}
+.nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;background:var(--red);transform:scaleX(0);transition:transform .3s}
+.nav a:hover::after,.nav a.on::after{transform:scaleX(1)}
+.nav a.on{color:var(--navy)}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:8px;background:var(--bg-2)}
+.burger i{display:block;width:20px;height:2px;background:var(--navy);margin:4px auto}
+@media (max-width:1080px){.nav,.hdr .btn{display:none}.burger{display:block}
+ .hdr.open .nav{display:flex;flex-direction:column;position:absolute;top:82px;left:0;right:0;background:#fff;padding:10px 20px 20px;border-bottom:1px solid var(--line)}
+ .hdr.open .nav a{padding:14px 6px;font-size:18px}}
+
+/* page transitions */
+.veil{position:fixed;inset:0;z-index:150;background:var(--navy);transform:scaleY(0);transform-origin:bottom;pointer-events:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px)}
+
+/* HOME hero */
+.hero{position:relative;min-height:calc(100vh - 122px);min-height:660px;display:flex;align-items:center;overflow:hidden;color:#fff}
+.hero .bg{position:absolute;inset:-8% 0;z-index:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,28,85,.94) 0%,rgba(20,28,85,.78) 42%,rgba(20,28,85,.1) 80%)}
+.hero .in{position:relative;z-index:2;padding:80px 0 160px}
+.hero .kick{color:#9FD2F3}
+.hero h1{color:#fff;font-size:clamp(38px,5.2vw,68px);max-width:720px;margin:18px 0 20px}
+.hero h1 span{color:#9FD2F3}
+.hero p{font-size:clamp(16px,1.4vw,19px);max-width:560px;color:#D8DCF0}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero .swap{left:auto;right:12px}
+.quick{position:relative;z-index:5;margin-top:-92px}
+.quick .card{background:#fff;border-radius:14px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.1fr 1fr 1fr auto;gap:0;overflow:hidden;border:1px solid var(--line)}
+.quick .f{padding:20px 24px;border-right:1px solid var(--line)}
+.quick label{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.quick select,.quick input{width:100%;border:0;outline:0;font:600 16px var(--sans);color:var(--ink);background:transparent}
+.quick .go{display:flex;align-items:center;padding:14px}
+.quick .go .btn{height:100%}
+@media (max-width:900px){.quick .card{grid-template-columns:1fr}.quick .f{border-right:0;border-bottom:1px solid var(--line)}}
+.diffs{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px}
+.diff{display:flex;gap:16px;align-items:flex-start}
+.diff .ic{flex:none;width:52px;height:52px;border-radius:12px;background:var(--ice);color:var(--blue);display:grid;place-items:center}
+.diff .ic svg{width:26px;height:26px}
+.diff b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+.diff span{font-size:14.5px;color:var(--mute)}
+@media (max-width:900px){.diffs{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.diffs{grid-template-columns:1fr}}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media (max-width:1000px){.cards{grid-template-columns:1fr 1fr}}@media (max-width:560px){.cards{grid-template-columns:1fr}}
+.card-c{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.card-c:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card-c .im{position:relative;aspect-ratio:4/3;overflow:hidden}
+.card-c .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.card-c:hover .im img{transform:scale(1.06)}
+.badge{position:absolute;right:12px;bottom:12px;background:var(--navy);color:#fff;font-weight:700;font-size:13px;padding:7px 11px;border-radius:6px}
+.card-c .bd{padding:22px;display:flex;flex-direction:column;flex:1}
+.card-c h3{font-size:21px;margin-bottom:8px}
+.card-c p{font-size:15px;color:var(--mute);margin-bottom:16px}
+.card-c .link{margin-top:auto}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.split .ph{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:5/4}
+.split .ph img{width:100%;height:115%;object-fit:cover}
+.split h2{font-size:clamp(30px,3.4vw,44px);margin:14px 0 18px}
+.split p{font-size:17px;margin-bottom:14px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:30px 0}
+.nums div{border-left:3px solid var(--red);padding-left:14px}
+.nums b{display:block;font-size:clamp(28px,3vw,40px);font-weight:800;color:var(--navy);line-height:1.1}
+.nums span{font-size:14px;color:var(--mute)}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+
+/* fleet teaser */
+.fleet-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+@media (max-width:1000px){.fleet-row{grid-template-columns:repeat(2,1fr)}}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .3s,box-shadow .3s}
+.fcard:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.fcard .im{aspect-ratio:4/3;overflow:hidden;position:relative}.fcard .im img{width:100%;height:100%;object-fit:cover}
+.fcard .bd{padding:16px 18px}
+.fcard h4{font-size:16px}.fcard span{font-size:13.5px;color:var(--mute)}
+
+/* cta band */
+.band{background:linear-gradient(110deg,var(--navy-d),var(--navy) 55%,var(--blue));color:#fff;border-radius:16px;padding:clamp(34px,5vw,60px);display:grid;grid-template-columns:1.5fr 1fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+.band h2{color:#fff;font-size:clamp(28px,3.2vw,42px)}
+.band p{color:#D8DCF0;margin-top:10px}
+.band .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.band::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:40px solid rgba(255,255,255,.06)}
+@media (max-width:900px){.band{grid-template-columns:1fr}.band .btns{justify-content:flex-start}}
+.agg{display:flex;align-items:center;gap:24px;justify-content:space-between;background:var(--bg-2);border-radius:14px;padding:26px 30px;margin-top:22px;flex-wrap:wrap}
+.agg h3{font-size:22px}.agg p{color:var(--mute)}
+
+/* page banner */
+.pb{position:relative;overflow:hidden;color:#fff;padding:clamp(70px,9vw,110px) 0 clamp(50px,6vw,70px)}
+.pb .bg{position:absolute;inset:-12% 0}.pb .bg img{width:100%;height:100%;object-fit:cover}
+.pb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,28,85,.95),rgba(20,28,85,.72) 60%,rgba(20,28,85,.45))}
+.pb .wrap{position:relative;z-index:2}
+.crumb{font-size:14px;color:#AEB5DF}.crumb a:hover{color:#fff}
+.pb h1{color:#fff;font-size:clamp(36px,4.8vw,60px);margin:12px 0 14px}
+.pb p{max-width:620px;color:#D8DCF0;font-size:18px}
+.pb .swap{left:auto;right:12px;z-index:3}
+.subnav{position:sticky;top:82px;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.subnav .wrap{display:flex;gap:6px;overflow-x:auto;padding:12px 0}
+.subnav a{padding:8px 16px;border-radius:99px;font-weight:600;font-size:14px;color:var(--text);white-space:nowrap;border:1px solid var(--line)}
+.subnav a.on,.subnav a:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* cargo rows */
+.crow{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center;padding:clamp(50px,7vw,90px) 0;border-bottom:1px solid var(--line);scroll-margin-top:150px}
+.crow:nth-child(even) .ph{order:2}
+.crow .ph{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.crow .ph img{width:100%;height:115%;object-fit:cover}
+.crow .ph .badge{font-size:15px;padding:9px 14px}
+.crow h2{font-size:clamp(30px,3.2vw,42px);margin:10px 0 14px}
+.crow .lead{font-size:17px;margin-bottom:22px}
+.scale{margin-bottom:24px}
+.scale .top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:8px}
+.scale .top b{color:var(--navy);font-size:16px}
+.scale .sc{height:10px;border-radius:6px;position:relative;background:linear-gradient(90deg,#1E4E9C,#3BA7E0 28%,#9ED8F7 48%,#F2D27A 72%,#E0763C)}
+.scale .sc i{position:absolute;top:-5px;bottom:-5px;border:3px solid var(--navy);border-radius:6px;background:rgba(255,255,255,.35)}
+.scale .tk{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px}
+.kv{list-style:none;border-top:1px solid var(--line);margin-bottom:26px}
+.kv li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.kv li>span:first-child{font-weight:700;color:var(--ink)}
+.kv a{color:var(--blue);font-weight:600}
+@media (max-width:900px){.crow{grid-template-columns:1fr}.crow:nth-child(even) .ph{order:0}.kv li{grid-template-columns:1fr;gap:2px}}
+
+/* fleet page */
+.fw{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px)}
+.fst{position:sticky;top:110px;height:calc(100vh - 140px);border-radius:14px;overflow:hidden;background:var(--bg-2)}
+.fst figure{position:absolute;inset:0;opacity:0;transition:opacity .6s,transform 1s;transform:scale(1.05)}
+.fst figure.on{opacity:1;transform:none}.fst img{width:100%;height:100%;object-fit:cover}
+.fst .cap{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:8px;padding:10px 14px;font-weight:700;color:var(--navy);font-size:14px}
+.veh{min-height:80vh;padding:10vh 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;scroll-margin-top:100px}
+.veh:first-child{padding-top:0;justify-content:flex-start;min-height:66vh}
+.veh .n{font-weight:800;color:var(--red);font-size:14px;letter-spacing:.08em}
+.veh h3{font-size:clamp(30px,3.2vw,42px);margin:8px 0 6px}
+.veh .k{color:var(--blue);font-weight:600;margin-bottom:22px}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.specs div{background:var(--bg-2);border-radius:10px;padding:14px 16px}
+.specs small{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.specs b{font-size:20px;color:var(--ink)}
+.veh p{margin-top:18px;font-size:16.5px;max-width:520px}
+.lenbar{margin-top:18px}.lenbar .t{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.lenbar .b{height:8px;background:var(--bg-2);border-radius:6px;overflow:hidden}.lenbar .b i{display:block;height:100%;background:var(--navy);border-radius:6px;transform-origin:left}
+.veh .mph{display:none}
+@media (max-width:900px){.fw{grid-template-columns:1fr}.fst{display:none}.veh,.veh:first-child{min-height:0;padding:40px 0}.veh .mph{display:block;border-radius:12px;overflow:hidden;margin-bottom:18px;position:relative;aspect-ratio:16/10}.veh .mph img{width:100%;height:100%;object-fit:cover}}
+.tbl-w{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.tbl{width:100%;border-collapse:collapse;min-width:640px;background:#fff}
+.tbl th{background:var(--navy);color:#fff;text-align:left;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:14px 18px}
+.tbl td{padding:14px 18px;border-top:1px solid var(--line);font-size:15px}
+.tbl td:first-child{font-weight:700;color:var(--ink)}
+.tbl tbody tr:hover{background:var(--bg-2)}
+
+/* selector */
+.sel{display:grid;grid-template-columns:1fr 1fr;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+.sel .in{padding:clamp(24px,3vw,40px);display:grid;gap:26px}
+.sel h4{font-size:16px;margin-bottom:12px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{padding:10px 16px;border-radius:8px;border:1.5px solid var(--line);font-weight:600;font-size:14px;color:var(--text);transition:.2s}
+.opt:hover{border-color:var(--navy)}.opt.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.range{display:flex;align-items:center;gap:16px}.range output{font-size:28px;font-weight:800;color:var(--navy);min-width:48px}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--blue) var(--p,20%),var(--line) var(--p,20%));outline:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--navy);cursor:grab}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--navy)}
+.sel .out{background:var(--bg-2);display:flex;flex-direction:column}
+.sel .out .im{aspect-ratio:16/8;overflow:hidden;position:relative}.sel .out .im img{width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.sel .out .bd{padding:clamp(22px,3vw,34px);flex:1;display:flex;flex-direction:column}
+.sel .out small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.sel .out h3{font-size:clamp(26px,2.6vw,34px);margin:4px 0 16px}
+.occ{margin:18px 0 22px}.occ .l{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:8px}
+.occ .bar{display:grid;gap:3px;grid-template-columns:repeat(28,1fr);height:22px}
+.occ .bar i{background:#DCE1EC;border-radius:2px}.occ .bar i.f{background:var(--blue)}.occ .bar i.x{opacity:.3}
+.sel .out .btn{align-self:flex-start;margin-top:auto}
+@media (max-width:900px){.sel{grid-template-columns:1fr}}
+
+/* routes */
+.rmap{background:var(--bg-2)}
+.rmap .grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,50px);align-items:center;min-height:calc(100vh - 82px);padding:40px 0}
+.corr{list-style:none;margin-top:24px}
+.corr li{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px;cursor:pointer;transition:border-color .3s,box-shadow .3s,opacity .3s;opacity:.6}
+.corr li.on{border-color:var(--navy);box-shadow:0 14px 30px -18px rgba(20,28,85,.5);opacity:1}
+.corr li .t{display:flex;justify-content:space-between;align-items:center}
+.corr li b{font-size:18px;color:var(--ink)}.corr li .t span{font-size:13px;font-weight:700;color:var(--blue);background:var(--ice);padding:4px 9px;border-radius:99px}
+.corr li p{font-size:14.5px;color:var(--mute);margin-top:4px}
+.mapbox{position:relative;background:#fff;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);aspect-ratio:1000/760}
+.mapbox svg{width:100%;height:100%;display:block}
+@media (max-width:980px){.rmap .grid{grid-template-columns:1fr;min-height:0}}
+.chart{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+.chart .ch{display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.chart .ch span:last-child{color:#1C8F4E}
+.chart svg{width:100%;height:auto;display:block}
+
+/* about */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;padding-top:34px;margin-top:20px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:var(--line);border-radius:3px}
+.tl .fill{position:absolute;left:0;top:9px;height:3px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0);border-radius:3px}
+.tl div{position:relative}
+.tl div::before{content:"";position:absolute;top:-33px;left:0;width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--navy)}
+.tl .y{font-size:26px;font-weight:800;color:var(--navy)}
+.tl b{display:block;color:var(--ink);font-size:17px;margin:4px 0}
+.tl p{font-size:15px;color:var(--mute)}
+.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.val{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px}
+.val .ic{width:50px;height:50px;border-radius:12px;background:var(--ice);color:var(--blue);display:grid;place-items:center;margin-bottom:16px}
+.val .ic svg{width:24px;height:24px}
+.val h3{font-size:18px;margin-bottom:6px}.val p{font-size:15px;color:var(--mute)}
+@media (max-width:900px){.tl,.vals{grid-template-columns:1fr 1fr}}
+
+/* forms */
+.fwrap{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(30px,5vw,70px);align-items:start}
+@media (max-width:900px){.fwrap{grid-template-columns:1fr}}
+.form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(24px,3vw,40px);box-shadow:var(--shadow)}
+.form h3{font-size:26px;margin-bottom:4px}.form .sub{color:var(--mute);margin-bottom:22px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld.full{grid-column:1/-1}
+.fld label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.fld input,.fld select,.fld textarea{width:100%;font:500 15px var(--sans);padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg-2);color:var(--ink);outline:0;transition:.2s;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--blue);background:#fff}
+.lgpd{grid-column:1/-1;display:flex;gap:10px;font-size:13.5px;color:var(--mute);align-items:flex-start}
+.lgpd input{margin-top:3px;accent-color:var(--navy)}
+.form .btn{margin-top:8px}
+.sent{display:none;text-align:center;padding:30px 0}.sent.on{display:block}.sent b{display:block;font-size:26px;color:var(--navy);margin-bottom:6px}
+@media (max-width:560px){.fg{grid-template-columns:1fr}}
+.cinfo{display:grid;gap:12px;margin-top:24px}
+.cinfo a,.cinfo div{display:flex;gap:14px;align-items:center;background:var(--bg-2);border-radius:12px;padding:16px 18px}
+.cinfo .ic{flex:none;width:44px;height:44px;border-radius:10px;background:#fff;color:var(--blue);display:grid;place-items:center}
+.cinfo .ic svg{width:22px;height:22px}
+.cinfo b{display:block;color:var(--ink)}.cinfo small{color:var(--mute)}
+.checks{list-style:none;display:grid;gap:14px;margin-top:22px}
+.checks li{display:flex;gap:12px}
+.checks li i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ice);color:var(--blue);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px}
+.checks b{display:block;color:var(--ink)}.checks span{font-size:15px;color:var(--mute)}
+
+/* footer */
+.foot{background:var(--navy-d);color:#B8BEE2;padding:70px 0 0;margin-top:0;font-size:15px}
+.foot .g{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px}
+.foot .lg{background:#fff;border-radius:10px;padding:14px 18px;display:inline-block;margin-bottom:18px}
+.foot .lg img{height:34px}
+.foot h4{color:#fff;font-size:15px;margin-bottom:14px}
+.foot ul{list-style:none;display:grid;gap:8px}.foot a:hover{color:#fff}
+.foot .bt{border-top:1px solid rgba(255,255,255,.1);margin-top:50px;padding:20px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px}
+@media (max-width:900px){.foot .g{grid-template-columns:1fr 1fr}}
+.wa{position:fixed;right:20px;bottom:20px;z-index:85;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.7);transition:transform .2s}
+.wa:hover{transform:scale(1.08)}.wa svg{width:30px;height:30px}
+</style>
+</head>
+<body class="tags">
+
+<div class="topbar"><div class="wrap">
+  <div class="l"><span><i></i>Atendimento 24h</span><span>(81) 99844-9043</span><span>comercial@marinhocargo.com</span></div>
+  <a href="https://portal.sascar.com.br/PortalSascar/#/" target="_blank" rel="noopener">Rastrear carga ↗</a>
+</div></div>
+<header class="hdr" id="hdr"><div class="wrap">
+  <a href="#/" class="logo"><img id="logoImg" alt="Marinho Cargo"></a>
+  <nav class="nav" id="nav">
+    <a href="#/" data-r="home">Início</a><a href="#/cargas" data-r="cargas">Tipos de carga</a><a href="#/rotas" data-r="rotas">Rotas</a><a href="#/sobre" data-r="sobre">Sobre</a><a href="#/agregado" data-r="agregado">Seja agregado</a>
+  </nav>
+  <a class="btn red" href="#/cotacao">Solicitar cotação</a>
+  <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+</div></header>
+
+<div class="veil" id="veil"></div>
+<main id="app"></main>
+
+<footer class="foot"><div class="wrap">
+  <div class="g">
+    <div><div class="lg"><img id="logoFoot" alt="Marinho Cargo"></div><p style="max-width:320px">Empresa recifense de transporte rodoviário especializada em cargas refrigeradas. Cada entrega carrega o compromisso da família Marinho.</p></div>
+    <div><h4>Serviços</h4><ul><li><a href="#/cargas">Tipos de carga</a></li><li><a href="#/rotas">Rotas</a></li><li><a href="#/cotacao">Cotação</a></li></ul></div>
+    <div><h4>Empresa</h4><ul><li><a href="#/sobre">Sobre</a></li><li><a href="#/agregado">Seja agregado</a></li><li><a href="https://portal.sascar.com.br/PortalSascar/#/" target="_blank" rel="noopener">Rastrear carga ↗</a></li><li><a href="#/cotacao">Política de privacidade</a></li></ul></div>
+    <div><h4>Contato</h4><ul><li><a href="https://wa.me/5581998449043" target="_blank" rel="noopener">(81) 99844-9043</a></li><li><a href="mailto:comercial@marinhocargo.com">comercial@marinhocargo.com</a></li><li data-gen>CNPJ 00.000.000/0001-00 · RNTRC 000000000</li><li data-gen>Endereço completo · Recife/PE</li></ul></div>
+  </div>
+  <div class="bt"><span>© 2026 Marinho Cargo. Todos os direitos reservados.</span><span>Mockup de proposta · Agência N4</span></div>
+</div></footer>
+
+<a class="wa" href="https://wa.me/5581998449043" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6C8 23.4 10 24 12 24c6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg></a>
+<button class="tagtoggle" id="tagToggle">Marcações: ON (T)</button>
+
+<script>
+const IMG={
+ "truck": "assets/img/truck.jpg",
+ "climatizados": "assets/img/climatizados.jpg",
+ "aerial": "assets/img/aerial.jpg",
+ "resfriados": "assets/img/resfriados.jpg",
+ "docas": "assets/img/docas.jpg",
+ "logo": "assets/img/logo.png",
+ "motorista": "assets/img/motorista.jpg",
+ "congelados": "assets/img/congelados.jpg",
+ "lateral": "assets/img/lateral.jpg"
+};
+</script>
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/scrolltrigger.min.js"></script>
+<script src="assets/js/lenis.min.js"></script>
+
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const br=n=>String(n).replace('.',','), pad2=n=>String(n).padStart(2,'0');
+const TAG='<span class="swap">Foto de banco · trocar</span>';
+const I=k=>IMG[k];
+$('#logoImg').src=I('logo');$('#logoFoot').src=I('logo');
+
+const ICON={
+ snow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1 19.1 4.9"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+ doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+ mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+ truck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6h12v10H2zM14 10h4l4 4v2h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>'
+};
+const AR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+const CARGAS=[
+ {id:'congelados',nome:'Congeladas',faixa:'−25 °C a −18 °C',min:-25,max:-18,img:'congelados',curto:'Produtos perecíveis congelados, com cadeia do frio contínua.',
+  lead:'Produtos perecíveis congelados, com baú pré-resfriado antes da coleta e temperatura monitorada durante toda a viagem.',prod:'Carnes, aves, pescados e outros perecíveis congelados',ideal:'Frigoríficos, indústrias e distribuidores de alimentos'},
+ {id:'refrigerados',nome:'Refrigeradas',faixa:'0 °C a +7 °C',min:0,max:7,img:'resfriados',curto:'Perecíveis resfriados, como carnes, laticínios e embutidos.',
+  lead:'Produtos perecíveis que não podem congelar nem aquecer. Faixa estreita e controle do tempo de porta aberta em cada entrega.',prod:'Carnes resfriadas, laticínios e embutidos',ideal:'Laticínios, atacarejos e redes de varejo'},
+ {id:'climatizados',nome:'Climatizadas',faixa:'+15 °C a +25 °C',min:15,max:25,img:'climatizados',curto:'Perecíveis sensíveis ao calor da estrada.',
+  lead:'Ambiente controlado para produtos perecíveis sensíveis ao calor, sem chegar ao frio intenso.',prod:'Chocolates, bebidas e alimentos sensíveis',ideal:'Indústria de alimentos e bebidas'},
+ {id:'ganchos',nome:'Carga em ganchos',faixa:'0 °C a +7 °C',min:0,max:7,img:'docas',curto:'Carnes penduradas em ganchos, no baú refrigerado.',
+  lead:'Transporte de carcaças e peças de carne penduradas em ganchos, sem contato entre as peças, preservando a qualidade durante todo o trajeto.',prod:'Carcaças e peças de carne bovina e suína',ideal:'Frigoríficos, açougues e distribuidores de carne'}
+];
+const BT={nome:'Bitruck refrigerado',cap:'19 t',pal:'16',tmp:'−25 a +15 °C',eixos:'4',bau:'10,5 m',img:'truck'};
+const CITIES={rec:{n:'Recife',lat:-8.05,lon:-34.88},jpa:{n:'João Pessoa',uf:'PB',lat:-7.12,lon:-34.86,km:120,h:3},cgd:{n:'Campina Grande',uf:'PB',lat:-7.23,lon:-35.88,km:190,h:4},nat:{n:'Natal',uf:'RN',lat:-5.79,lon:-35.21,km:290,h:6},mos:{n:'Mossoró',uf:'RN',lat:-5.19,lon:-37.34,km:560,h:10},for:{n:'Fortaleza',uf:'CE',lat:-3.73,lon:-38.52,km:800,h:14},car:{n:'Caruaru',uf:'PE',lat:-8.28,lon:-35.97,km:135,h:3},pet:{n:'Petrolina',uf:'PE',lat:-9.39,lon:-40.5,km:720,h:12},jua:{n:'Juazeiro do Norte',uf:'CE',lat:-7.21,lon:-39.31,km:640,h:11},mcz:{n:'Maceió',uf:'AL',lat:-9.67,lon:-35.74,km:285,h:5},aju:{n:'Aracaju',uf:'SE',lat:-10.91,lon:-37.07,km:500,h:9},ssa:{n:'Salvador',uf:'BA',lat:-12.97,lon:-38.5,km:840,h:15},fsa:{n:'Feira de Santana',uf:'BA',lat:-12.27,lon:-38.97,km:740,h:13},the:{n:'Teresina',uf:'PI',lat:-5.09,lon:-42.8,km:1140,h:20},slz:{n:'São Luís',uf:'MA',lat:-2.53,lon:-44.3,km:1570,h:27},pmw:{n:'Palmas',uf:'TO',lat:-10.18,lon:-48.33,km:1950,h:34}};
+const CORR=[{n:'Litoral Norte',c:['jpa','nat','for'],d:'Paraíba, Rio Grande do Norte e Ceará.'},{n:'Litoral Sul',c:['mcz','aju','ssa'],d:'Alagoas, Sergipe e Bahia.'},{n:'Agreste e Sertão',c:['car','cgd','jua','pet','fsa','mos'],d:'Interior de Pernambuco, Paraíba, Ceará e Bahia.'},{n:'Norte-Nordeste e Tocantins',c:['the','slz','pmw'],d:'Piauí, Maranhão e Tocantins, sob programação.'}];
+
+/* ============ TEMPLATES ============ */
+const T={};
+const banner=(img,crumb,h,p)=>`<section class="pb"><div class="bg" data-par><img src="${I(img)}" alt=""></div>${TAG}<div class="wrap"><div class="crumb"><a href="#/">Início</a> / ${crumb}</div><h1 class="rv">${h}</h1><p class="rv">${p}</p></div></section>`;
+
+T.home=()=>`
+<section class="hero"><div class="bg" data-par><img src="${I('aerial')}" alt=""></div>${TAG}
+  <div class="wrap in">
+    <div class="kick rv">Transporte rodoviário em carga fechada · Recife/PE</div>
+    <h1 class="rv">Cargas <span>refrigeradas, congeladas</span> e climatizadas</h1>
+    <p class="rv">Transporte dedicado de produtos perecíveis, com veículos exclusivos e condições controladas para preservar a qualidade dos itens durante todo o trajeto.</p>
+    <div class="btns rv"><a class="btn red" href="#/cotacao">Solicitar cotação ${AR}</a><a class="btn wline" href="#/cargas">Tipos de carga</a></div>
+  </div>
+</section>
+<section class="quick"><div class="wrap">
+  <form class="card rv" id="quickF">
+    <div class="f"><label>Tipo de carga</label><select id="qkC">${CARGAS.map(c=>`<option value="${c.id}">${c.nome}</option>`).join('')}</select></div>
+    <div class="f"><label>Origem</label><input placeholder="Ex.: Recife/PE"></div>
+    <div class="f"><label>Destino</label><input placeholder="Ex.: Salvador/BA"></div>
+    <div class="go"><button class="btn red" type="submit">Cotar agora ${AR}</button></div>
+  </form>
+  <div class="diffs">
+    ${[['truck','Carga fechada','Baú frigorífico dedicado'],['pin','Rastreamento','Carga monitorada 24h'],['clock','Atendimento 24h','Todos os dias'],['snow','Cadeia do frio','De −25 °C a +25 °C']].map((d,i)=>`<div class="diff rv"><div class="ic">${ICON[d[0]]}</div><div><b>${d[1]}</b><span>${d[2]}</span></div></div>`).join('')}
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh"><div><div class="kick rv">Soluções</div><h2 class="rv">Cargas que transportamos</h2></div><p class="rv">Transporte dedicado de produtos perecíveis em carga fechada, com a temperatura certa para cada um.</p></div>
+  <div class="cards">${CARGAS.map(c=>`<a class="card-c rv" href="#/cargas/${c.id}"><div class="im"><img src="${I(c.img)}" alt="">${TAG}<span class="badge">${c.faixa}</span></div><div class="bd"><h3>${c.nome}</h3><p>${c.curto}</p><span class="link">Saiba mais ${AR.replace('<svg','<svg width="16"')}</span></div></a>`).join('')}</div>
+</div></section>
+
+<section class="sec gray"><div class="wrap split">
+  <div class="ph rv" data-parbox><img src="${I('lateral')}" alt=""><span class="swap">Substituir por foto real da frota / família</span></div>
+  <div>
+    <div class="kick rv">Quem somos</div>
+    <h2 class="rv">Tradição e confiança em movimento</h2>
+    <p class="rv">A Marinho Cargo nasceu na estrada, a bordo do caminhão de Otávio Marinho. Em 2011, a experiência de anos prestando serviços a grandes empresas virou empresa.</p>
+    <p class="rv">Hoje, o legado segue com as Irmãs Marinho, que unem a tradição do pai a uma visão moderna de logística e atendimento.</p>
+    <div class="nums rv"><div><b>2011</b><span>Fundação</span></div><div><b><span data-count="20">0</span>+</b><span>Anos de estrada</span></div><div><b>24h</b><span>Atendimento</span></div></div>
+    <a class="btn line rv" href="#/sobre">Conheça nossa história</a>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap split">
+  <div>
+    <div class="kick rv">Nosso veículo</div>
+    <h2 class="rv">Bitruck refrigerado, em carga fechada</h2>
+    <p class="rv">Toda a operação é feita com bitrucks de baú frigorífico fechado, dedicados à sua carga, com controle de temperatura e rastreamento durante todo o trajeto.</p>
+    <div class="specs rv" data-gen style="margin:24px 0"><div><small>Capacidade</small><b>${BT.cap}</b></div><div><small>Paletes PBR</small><b>${BT.pal}</b></div><div><small>Temperatura</small><b style="font-size:16px">${BT.tmp}</b></div><div><small>Eixos</small><b>${BT.eixos}</b></div><div><small>Baú</small><b>${BT.bau}</b></div><div><small>Ganchos</small><b>Sim</b></div></div>
+    <ul class="checks rv" style="margin-bottom:26px"><li><i>✓</i><div><b>Carga fechada e dedicada</b><span>Veículo exclusivo para a sua carga, do embarque à entrega.</span></div></li><li><i>✓</i><div><b>Preparado para ganchos</b><span>Transporte de carnes penduradas, sem contato entre as peças.</span></div></li></ul>
+    <a class="btn red rv" href="#/cotacao">Solicitar cotação ${AR}</a>
+  </div>
+  <div class="ph rv" data-parbox><img src="${I(BT.img)}" alt=""><span class="swap">Foto de banco · trocar por bitruck da Marinho</span></div>
+</div></section>
+
+<section class="sec gray" style="padding-top:0;background:linear-gradient(#fff 50%,var(--bg-2) 50%)"><div class="wrap">
+  <div class="band rv"><div><h2>Precisa transportar uma carga?</h2><p>Conte o que precisa e receba uma proposta sob medida. Atendemos 24 horas.</p></div>
+  <div class="btns"><a class="btn red" href="#/cotacao">Solicitar cotação</a><a class="btn wline" href="https://wa.me/5581998449043" target="_blank" rel="noopener">WhatsApp</a></div></div>
+  <div class="agg rv"><div><h3>É caminhoneiro? Seja um agregado</h3><p>Tem veículo próprio e quer rodar com carga garantida? Faça seu cadastro.</p></div><a class="btn navy" href="#/agregado">Quero me cadastrar</a></div>
+</div></section>`;
+
+T.cargas=()=>banner('truck','Tipos de carga','Tipos de carga','Transporte dedicado de produtos perecíveis em carga fechada, com a temperatura e o cuidado certos para cada produto.')+
+`<nav class="subnav"><div class="wrap">${CARGAS.map(c=>`<a href="#/cargas/${c.id}" data-s="${c.id}">${c.nome}</a>`).join('')}</div></nav>
+<section><div class="wrap">${CARGAS.map(c=>{const p=v=>((v+30)/60*100);return `<article class="crow" id="c-${c.id}">
+  <div class="ph rv" data-parbox><img src="${I(c.img)}" alt="">${TAG}<span class="badge">${c.faixa}</span></div>
+  <div>
+    <div class="kick rv">${c.id==='ganchos'?'Carga fechada · ganchos':'Carga fechada · cadeia do frio'}</div>
+    <h2 class="rv">${c.nome}</h2>
+    <p class="lead rv" data-gen>${c.lead}</p>
+    ${c.min===null?'':`<div class="scale rv"><div class="top"><span>Faixa de temperatura</span><b>${c.faixa}</b></div><div class="sc"><i style="left:${p(c.min)}%;width:${p(c.max)-p(c.min)}%"></i></div><div class="tk"><span>−30 °C</span><span>0 °C</span><span>+30 °C</span></div></div>`}
+    <ul class="kv rv"><li><span>Produtos</span><span data-gen>${c.prod}</span></li><li><span>Veículo</span><span>Bitruck refrigerado em carga fechada</span></li><li><span>Ideal para</span><span data-gen>${c.ideal}</span></li></ul>
+    <a class="btn red rv" href="#/cotacao?carga=${c.id}">Cotar ${c.nome.toLowerCase()} ${AR}</a>
+  </div></article>`;}).join('')}</div></section>`;
+
+T.rotas=()=>banner('lateral','Rotas','Rotas e cobertura','Base em Recife, com saídas para as capitais e o interior do Nordeste e para o Tocantins. Rotas recorrentes ou sob demanda.')+
+`<section class="rmap" id="rmap"><div class="wrap grid">
+  <div><div class="kick">Corredores</div><h2 style="font-size:clamp(28px,3.2vw,42px);margin-top:12px">Onde a Marinho Cargo roda</h2>
+    <ul class="corr" id="corr">${CORR.map((c,i)=>`<li data-i="${i}"><div class="t"><b>${c.n}</b><span>${c.c.length} destinos</span></div><p data-gen>${c.d}</p></li>`).join('')}</ul></div>
+  <div class="mapbox"><svg id="map" viewBox="0 0 1000 760"></svg><span class="swap" style="left:auto;right:12px">Rotas ilustrativas · validar com a operação</span></div>
+</div></section>
+<section class="sec gray"><div class="wrap split">
+  <div><div class="kick rv">Monitoramento em rota</div><h2 class="rv">Temperatura estável do início ao fim</h2>
+    <p class="rv">Durante toda a viagem, a posição e a temperatura do baú ficam sob vigilância. Você acompanha a carga pelo portal de rastreamento.</p>
+    <a class="btn navy rv" href="https://portal.sascar.com.br/PortalSascar/#/" target="_blank" rel="noopener">Rastrear minha carga ↗</a></div>
+  <div class="chart rv"><div class="ch"><span>Recife → Salvador · Congelados</span><span>● Setpoint −18 °C</span></div><svg id="chart" viewBox="0 0 800 300"></svg><span class="swap" style="top:auto;bottom:12px">Dados ilustrativos</span></div>
+</div></section>`;
+
+T.sobre=()=>banner('docas','Sobre','Tradição e confiança em movimento','Uma empresa recifense em que cada entrega carrega a história e o compromisso de uma família.')+
+`<section class="sec"><div class="wrap split">
+  <div class="ph rv" data-parbox><img src="${I('motorista')}" alt=""><span class="swap">Substituir por foto real: Otávio + Irmãs Marinho</span></div>
+  <div><div class="kick rv">Nossa história</div><h2 class="rv">Da boleia à gestão</h2>
+  <p class="rv">A história da Marinho Cargo começou nas longas estradas do Brasil, a bordo do caminhão de Otávio Marinho. Por anos, ele construiu uma reputação baseada na confiança, prestando serviços essenciais a grandes empresas.</p>
+  <p class="rv">Em 2011, essa dedicação virou empresa. Hoje o legado segue firme e é conduzido também por suas filhas, as Irmãs Marinho, que unem a tradição e o conhecimento técnico do pai a uma nova energia e uma visão moderna de logística e atendimento.</p></div>
+</div>
+<div class="wrap"><div class="tl" id="tl"><i class="fill" id="tlF"></i>
+  <div class="rv"><div class="y" data-gen>Anos 2000</div><b>Na estrada</b><p>Otávio atende grandes empresas com o próprio caminhão.</p></div>
+  <div class="rv"><div class="y">2011</div><b>Fundação</b><p>Nasce a Marinho Cargo, em Recife.</p></div>
+  <div class="rv"><div class="y" data-gen>20XX</div><b>Cadeia do frio</b><p data-gen>Especialização em produtos perecíveis e cadeia do frio.</p></div>
+  <div class="rv"><div class="y">Hoje</div><b>Irmãs Marinho</b><p>Nova geração, tecnologia e atendimento 24h.</p></div>
+</div></div></section>
+<section class="sec gray"><div class="wrap">
+  <div class="sh"><div><div class="kick rv">O que nos move</div><h2 class="rv">Nossos compromissos</h2></div></div>
+  <div class="vals">${[['doc','Transparência','Transparência em cada etapa, com comunicação simples, direta e comprometida.'],['clock','Atendimento 24h','Atendimento humanizado e disponibilidade total, 24 horas por dia.'],['user','Motoristas experientes','Experiência comprovada e domínio das melhores rotas, com pontualidade.'],['shield','Segurança','Monitoramento contínuo, da origem ao destino final.']].map(v=>`<div class="val rv"><div class="ic">${ICON[v[0]]}</div><h3>${v[1]}</h3><p>${v[2]}</p></div>`).join('')}</div>
+</div></section>`;
+
+const fld=(l,a='')=>`<div class="fld ${a.includes('full')?'full':''}"><label>${l}</label>${a.includes('area')?'<textarea rows="3"></textarea>':`<input ${a.includes('req')?'required':''} ${a.includes('val:')?`value="${a.split('val:')[1]}"`:''}>`}</div>`;
+const sent='<div class="sent"><b>Recebido!</b><p>Mockup: no site final, o envio chega no e-mail comercial e no CRM, com aviso no WhatsApp da equipe.</p></div>';
+
+T.agregado=()=>banner('lateral','Seja agregado','Seja um agregado Marinho Cargo','O caminhoneiro agregado é dono do seu veículo e presta serviços para uma transportadora. Venha rodar com uma empresa fundada por um caminhoneiro.')+
+`<section class="sec"><div class="wrap fwrap">
+  <div><div class="kick rv">Por que agregar</div><h2 class="rv" style="font-size:clamp(28px,3vw,40px);margin-top:12px">Carga, respeito e parceria</h2>
+    <ul class="checks" data-gen>${[['Frete com regularidade','Rotas recorrentes com clientes consolidados'],['Pagamento combinado antes','Condições claras antes de cada viagem'],['Suporte 24h','Equipe disponível durante toda a viagem'],['Requisitos','Veículo em dia, RNTRC ativo e CNH compatível']].map(c=>`<li class="rv"><i>✓</i><div><b>${c[0]}</b><span>${c[1]}</span></div></li>`).join('')}</ul></div>
+  <div class="form rv"><form><h3>Cadastro de agregado</h3><p class="sub">Leva 2 minutos. Nossa equipe retorna pelo WhatsApp.</p>
+    <div class="fg">${fld('Nome completo *','req')}${fld('WhatsApp *','req')}${fld('E-mail')}${fld('CPF')}
+    <div class="fld full"><label>Tipo de veículo *</label><div class="opts">${['VUC / 3/4','Toco','Truck','Cavalo + carreta'].map((v,i)=>`<button type="button" class="opt ${i==2?'on':''}">${v}</button>`).join('')}</div></div>
+    ${fld('Modelo do veículo *','req')}${fld('Ano *','req')}${fld('Placa *','req')}<div class="fld"><label>Implemento</label><select><option>Baú refrigerado</option><option>Baú seco</option><option>Sider</option><option>Outro</option></select></div>
+    <label class="lgpd"><input type="checkbox" required> Autorizo o uso dos meus dados para análise de cadastro, conforme a Política de Privacidade (LGPD).</label>
+    <div class="full"><button class="btn red" type="submit">Enviar cadastro ${AR}</button></div></div></form>${sent}</div>
+</div></section>`;
+
+T.cotacao=(q)=>banner('docas','Cotação','Solicite sua cotação','Conte o que precisa transportar e receba uma proposta sob medida.')+
+`<section class="sec"><div class="wrap fwrap">
+  <div><div class="kick rv">Fale direto com a gente</div><h2 class="rv" style="font-size:clamp(28px,3vw,40px);margin-top:12px">Atendimento 24 horas</h2>
+    <div class="cinfo">
+      <a class="rv" href="https://wa.me/5581998449043" target="_blank" rel="noopener"><span class="ic">${ICON.phone}</span><span><b>(81) 99844-9043</b><small>WhatsApp comercial</small></span></a>
+      <a class="rv" href="mailto:comercial@marinhocargo.com"><span class="ic">${ICON.mail}</span><span><b>comercial@marinhocargo.com</b><small>Propostas e documentos</small></span></a>
+      <a class="rv" href="https://portal.sascar.com.br/PortalSascar/#/" target="_blank" rel="noopener"><span class="ic">${ICON.pin}</span><span><b>Rastrear carga</b><small>Portal Sascar</small></span></a>
+      <div class="rv" data-gen><span class="ic">${ICON.truck}</span><span><b>Recife / PE</b><small>Endereço completo da base</small></span></div>
+    </div></div>
+  <div class="form rv"><form><h3>Dados da carga</h3><p class="sub">Quanto mais detalhes, mais precisa a proposta.</p>
+    <div class="fg">${fld('Nome *','req')}${fld('Empresa *','req')}${fld('E-mail corporativo *','req')}${fld('WhatsApp *','req')}
+    <div class="fld full"><label>Tipo de carga *</label><div class="opts">${CARGAS.map(c=>`<button type="button" class="opt ${c.id===(q.carga||'congelados')?'on':''}">${c.nome}</button>`).join('')}</div></div>
+    ${fld('Origem *','req'+(q.o?' val:'+q.o:''))}${fld('Destino *','req'+(q.d?' val:'+q.d:''))}${fld('Paletes ou peso',q.pal?'val:'+q.pal+' paletes':'')}
+    <div class="fld"><label>Frequência</label><select><option>Viagem única</option><option>Semanal</option><option>Quinzenal</option><option>Mensal</option></select></div>
+    ${fld('Observações','full area')}
+    <label class="lgpd"><input type="checkbox" required> Autorizo o uso dos dados para retorno comercial, conforme a Política de Privacidade (LGPD).</label>
+    <div class="full"><button class="btn red" type="submit">Enviar solicitação ${AR}</button></div></div></form>${sent}</div>
+</div></section>`;
+
+/* ============ APP ============ */
+const hasG=typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined';
+let lenis=null,ctx=null;
+if(hasG){gsap.registerPlugin(ScrollTrigger);
+  if(typeof Lenis!=='undefined'){lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}}
+const parse=()=>{const h=location.hash.replace(/^#\/?/,'');const [p,qs]=h.split('?');const parts=p.split('/');return {page:parts[0]||'home',sub:parts[1],q:Object.fromEntries(new URLSearchParams(qs||''))};};
+let curPage=null;
+function render(){
+  const {page,sub,q}=parse();const pg=T[page]?page:'home';
+  if(pg===curPage&&sub){scrollToSub(sub);return;}
+  curPage=pg; ctx&&ctx.revert();
+  $('#app').innerHTML=T[pg](q);
+  $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===pg));$('#hdr').classList.remove('open');
+  lenis?lenis.scrollTo(0,{immediate:true}):scrollTo(0,0);
+  bind(pg);
+  if(hasG){ctx=gsap.context(()=>anim(pg));requestAnimationFrame(()=>ScrollTrigger.refresh());}
+  else $$('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'});
+  if(sub)setTimeout(()=>scrollToSub(sub),450);
+}
+function scrollToSub(sub){const el=document.getElementById('c-'+sub);if(!el)return;lenis?lenis.scrollTo(el,{offset:-140,duration:1.3}):el.scrollIntoView({behavior:'smooth'});}
+addEventListener('hashchange',()=>{
+  const {page}=parse();const pg=T[page]?page:'home';
+  if(!hasG||pg===curPage){render();return;}
+  const v=$('#veil');gsap.timeline().set(v,{transformOrigin:'bottom'}).to(v,{scaleY:1,duration:.45,ease:'power3.in'}).add(render).set(v,{transformOrigin:'top'}).to(v,{scaleY:0,duration:.55,ease:'power3.out'});
+});
+
+function anim(pg){
+  ScrollTrigger.create({start:10,end:'max',onToggle:s=>$('#hdr').classList.toggle('sc',s.isActive)});
+  // reveals (batch)
+  ScrollTrigger.batch('.rv',{start:'top 90%',once:true,onEnter:els=>gsap.to(els,{opacity:1,y:0,duration:.9,ease:'power3.out',stagger:.08})});
+  // parallax
+  $$('[data-par] img').forEach(img=>gsap.fromTo(img,{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:img.closest('section'),start:'top top',end:'bottom top',scrub:true}}));
+  $$('[data-parbox] img').forEach(img=>gsap.fromTo(img,{yPercent:-8},{yPercent:0,ease:'none',scrollTrigger:{trigger:img.parentNode,start:'top bottom',end:'bottom top',scrub:true}}));
+  // counters
+  $$('[data-count]').forEach(el=>ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:()=>{const o={v:0};gsap.to(o,{v:+el.dataset.count,duration:1.6,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v)})}}));
+  // subnav active
+  $$('.subnav a').forEach(a=>{const t=document.getElementById('c-'+a.dataset.s);t&&ScrollTrigger.create({trigger:t,start:'top 55%',end:'bottom 55%',onToggle:s=>{if(s.isActive)$$('.subnav a').forEach(x=>x.classList.toggle('on',x===a));}});});
+  if(pg==='cargas') $$('.scale i').forEach(i=>gsap.from(i,{scaleX:0,transformOrigin:'left',duration:1.2,ease:'power3.out',scrollTrigger:{trigger:i,start:'top 88%'}}));
+  if(pg==='sobre') gsap.to('#tlF',{scaleX:1,ease:'none',scrollTrigger:{trigger:'#tl',start:'top 85%',end:'top 45%',scrub:true}});
+  if(pg==='rotas'){mapAnim(true);chartAnim(true);}
+}
+function bind(pg){
+  $$('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();if(f.id==='quickF'){location.hash='#/cotacao?carga='+$('#qkC').value+'&o='+encodeURIComponent(f.querySelectorAll('input')[0].value)+'&d='+encodeURIComponent(f.querySelectorAll('input')[1].value);return;}f.style.display='none';f.parentNode.querySelector('.sent').classList.add('on');});
+  $$('.form .opts').forEach(o=>o.onclick=e=>{const b=e.target.closest('.opt');if(b)$$('.opt',o).forEach(x=>x.classList.toggle('on',x===b));});
+  if(pg==='rotas'&&!hasG){mapAnim(false);chartAnim(false);}
+}
+function mapAnim(anim){
+  const svg=$('#map'),W=1000,H=760;const px=lon=>50+(lon+49.5)/16.3*(W-100),py=lat=>40+(-1.8-lat)/12.4*(H-80);
+  const R=CITIES.rec,rx=px(R.lon),ry=py(R.lat);let g='';
+  for(let lon=-48;lon<=-35;lon+=3)g+=`<line x1="${px(lon)}" x2="${px(lon)}" y1="20" y2="${H-20}" stroke="#EEF1F6"/>`;
+  for(let lat=-3;lat>=-13;lat-=3)g+=`<line y1="${py(lat)}" y2="${py(lat)}" x1="20" x2="${W-20}" stroke="#EEF1F6"/>`;
+  g+=`<text x="${W-40}" y="${H/2}" fill="#C7CEDD" font-size="12" font-weight="700" letter-spacing="6" transform="rotate(90 ${W-40} ${H/2})" font-family="Plus Jakarta Sans,sans-serif">OCEANO ATLÂNTICO</text>`;
+  CORR.forEach((c,ci)=>c.c.forEach(k=>{const C=CITIES[k],x=px(C.lon),y=py(C.lat),mx=(rx+x)/2+(y-ry)*.12,my=(ry+y)/2-(x-rx)*.12;
+    g+=`<path class="rt c${ci}" d="M${rx} ${ry} Q${mx} ${my} ${x} ${y}" fill="none" stroke="#0069B1" stroke-width="2" stroke-linecap="round"/>`;
+    const left=['cgd','car'].includes(k),tx=left?x-11:x+11,an=left?'end':'start';
+    g+=`<g class="ct c${ci}"><circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#1E2A78" stroke-width="3"/><text x="${tx}" y="${y+5}" text-anchor="${an}" fill="#141733" font-size="15" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">${C.n}</text><text x="${tx}" y="${y+21}" text-anchor="${an}" fill="#7A7F96" font-size="12" font-family="Plus Jakarta Sans,sans-serif">${C.km} km</text></g>`;}));
+  g+=`<circle cx="${rx}" cy="${ry}" r="16" fill="rgba(186,70,49,.18)"><animate attributeName="r" values="10;24;10" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="${rx}" cy="${ry}" r="8" fill="#BA4631"/><text x="${rx+14}" y="${ry+28}" fill="#BA4631" font-size="17" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">RECIFE · BASE</text>`;
+  svg.innerHTML=g;
+  $$('.rt',svg).forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.dataset.l=L;});
+  const set=(i,pr)=>{$$('#corr li').forEach(li=>li.classList.toggle('on',+li.dataset.i===i));
+    CORR.forEach((c,ci)=>{$$('.rt.c'+ci,svg).forEach(p=>{p.style.strokeDashoffset=ci<i?0:ci===i?p.dataset.l*(1-pr):p.dataset.l;p.style.opacity=ci===i?1:.45});$$('.ct.c'+ci,svg).forEach(e=>e.style.opacity=ci<=i?1:.25);});};
+  if(anim&&innerWidth>980){ScrollTrigger.create({trigger:'#rmap',start:'top 82px',end:'+='+(CORR.length*60)+'%',pin:true,scrub:true,onUpdate:s=>{const f=s.progress*CORR.length,i=Math.min(CORR.length-1,Math.floor(f));set(i,Math.min(1,(f-i)*1.7));}});set(0,0);}
+  else{set(CORR.length-1,1);$$('.rt',svg).forEach(p=>{p.style.strokeDashoffset=0;p.style.opacity=.9});$$('.ct',svg).forEach(e=>e.style.opacity=1);
+    $('#corr').onclick=e=>{const li=e.target.closest('li');if(li){const i=+li.dataset.i;$$('#corr li').forEach(x=>x.classList.toggle('on',x===li));CORR.forEach((c,ci)=>{$$('.rt.c'+ci,svg).forEach(p=>p.style.opacity=ci===i?1:.2);$$('.ct.c'+ci,svg).forEach(e=>e.style.opacity=ci===i?1:.3);});}};}
+}
+function chartAnim(anim){
+  const svg=$('#chart'),W=800,H=300,pl=50,pr=16,pt=20,pb=34;const x=h=>pl+(h/24)*(W-pl-pr),y=t=>pt+((t-14)/(-22-14))*(H-pt-pb);
+  const rnd=s=>{let v=Math.sin(s*999)*1e4;return v-Math.floor(v)};const P=[];
+  for(let i=0;i<=240;i++){const h=i/10;let t;if(h<2)t=12-30*(1-Math.pow(1-h/2,2));else if(h<2.8)t=-18+(h<2.5?(h-2)*1.8:(2.8-h)*3);else if(h>23&&h<23.6)t=-18+(h-23)*1.4;else t=-18;if(h>=2)t+=(rnd(i)-.5)*.5;P.push([h,t]);}
+  let g='';[-22,-18,-10,-2,6,14].forEach(t=>g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}" stroke="#EEF1F6"/><text x="${pl-8}" y="${y(t)+4}" text-anchor="end" fill="#7A7F96" font-size="11" font-family="Plus Jakarta Sans,sans-serif">${t>0?'+':''}${String(t).replace('-','−')}°</text>`);
+  for(let h=0;h<=24;h+=6)g+=`<text x="${x(h)}" y="${H-10}" text-anchor="middle" fill="#7A7F96" font-size="11" font-family="Plus Jakarta Sans,sans-serif">${pad2(h)}h</text>`;
+  g+=`<rect x="${pl}" width="${W-pl-pr}" y="${y(-17)}" height="${y(-19)-y(-17)}" fill="rgba(0,105,177,.1)"/><path id="cl" d="${P.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="#1E2A78" stroke-width="2.4"/>`;
+  svg.innerHTML=g;const p=$('#cl'),L=p.getTotalLength();p.style.strokeDasharray=L;
+  if(anim){p.style.strokeDashoffset=L;gsap.to(p,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:svg,start:'top 85%',end:'bottom 50%',scrub:true}});}
+}
+function toggleTags(){document.body.classList.toggle('tags');$('#tagToggle').textContent='Marcações: '+(document.body.classList.contains('tags')?'ON':'OFF')+' (T)';}
+$('#tagToggle').onclick=toggleTags;
+addEventListener('keydown',e=>{if((e.key==='t'||e.key==='T')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))toggleTags();});
+$('#burger').onclick=()=>$('#hdr').classList.toggle('open');
+render();
+</script>
+</body>
+</html>
