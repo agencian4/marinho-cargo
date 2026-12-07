@@ -40,11 +40,6 @@ h1,h2,h3,h4{color:var(--ink);line-height:1.15;letter-spacing:-.02em;font-weight:
 .link:hover{gap:12px}.link{transition:gap .2s}
 
 /* tags */
-.swap{position:absolute;z-index:6;left:12px;top:12px;background:#FFD84A;color:#111;font:700 10px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;border-radius:4px;pointer-events:none;white-space:nowrap}
-body.tags [data-gen]{outline:2px dashed #F2B705;outline-offset:3px;border-radius:3px}
-body:not(.tags) .swap{display:none}
-.tagtoggle{position:fixed;left:18px;bottom:18px;z-index:90;background:#FFD84A;color:#111;padding:9px 12px;border-radius:6px;font-size:12px;font-weight:700;box-shadow:0 8px 20px -8px rgba(0,0,0,.3)}
-body:not(.tags) .tagtoggle{background:#fff;color:var(--mute);border:1px solid var(--line)}
 
 /* topbar + header */
 .topbar{background:var(--navy-d);color:#C9CEEA;font-size:13px}
@@ -85,7 +80,6 @@ body:not(.tags) .tagtoggle{background:#fff;color:var(--mute);border:1px solid va
 .hero h1 span{color:#9FD2F3}
 .hero p{font-size:clamp(16px,1.4vw,19px);max-width:560px;color:#D8DCF0}
 .hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.hero .swap{left:auto;right:12px}
 .quick{position:relative;z-index:5;margin-top:-92px}
 .quick .card{background:#fff;border-radius:14px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.1fr 1fr 1fr auto;gap:0;overflow:hidden;border:1px solid var(--line)}
 .quick .f{padding:20px 24px;border-right:1px solid var(--line)}
@@ -130,6 +124,10 @@ body:not(.tags) .tagtoggle{background:#fff;color:var(--mute);border:1px solid va
 @media (max-width:900px){.split{grid-template-columns:1fr}}
 
 /* fleet teaser */
+.clients{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px}
+.clients div{background:#fff;border:1px solid var(--line);border-radius:12px;height:150px;display:flex;align-items:center;justify-content:center;padding:26px 34px}
+.clients img{max-height:96px;max-width:100%;width:auto;object-fit:contain}
+@media (max-width:640px){.clients{grid-template-columns:1fr 1fr}.clients div{height:120px}}
 .fleet-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 @media (max-width:1000px){.fleet-row{grid-template-columns:repeat(2,1fr)}}
 .fcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .3s,box-shadow .3s}
@@ -156,7 +154,6 @@ body:not(.tags) .tagtoggle{background:#fff;color:var(--mute);border:1px solid va
 .crumb{font-size:14px;color:#AEB5DF}.crumb a:hover{color:#fff}
 .pb h1{color:#fff;font-size:clamp(36px,4.8vw,60px);margin:12px 0 14px}
 .pb p{max-width:620px;color:#D8DCF0;font-size:18px}
-.pb .swap{left:auto;right:12px;z-index:3}
 .subnav{position:sticky;top:82px;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
 .subnav .wrap{display:flex;gap:6px;overflow-x:auto;padding:12px 0}
 .subnav a{padding:8px 16px;border-radius:99px;font-weight:600;font-size:14px;color:var(--text);white-space:nowrap;border:1px solid var(--line)}
@@ -302,7 +299,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .wa:hover{transform:scale(1.08)}.wa svg{width:30px;height:30px}
 </style>
 </head>
-<body class="tags">
+<body>
 
 <div class="topbar"><div class="wrap">
   <div class="l"><span><i></i>Atendimento 24h</span><span>(81) 99844-9043</span><span>comercial@marinhocargo.com</span></div>
@@ -325,13 +322,12 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <div><div class="lg"><img id="logoFoot" alt="Marinho Cargo"></div><p style="max-width:320px">Empresa recifense de transporte rodoviário especializada em cargas refrigeradas. Cada entrega carrega o compromisso da família Marinho.</p></div>
     <div><h4>Serviços</h4><ul><li><a href="#/cargas">Tipos de carga</a></li><li><a href="#/rotas">Rotas</a></li><li><a href="#/cotacao">Cotação</a></li></ul></div>
     <div><h4>Empresa</h4><ul><li><a href="#/sobre">Sobre</a></li><li><a href="#/agregado">Seja agregado</a></li><li><a href="https://portal.sascar.com.br/PortalSascar/#/" target="_blank" rel="noopener">Rastrear carga ↗</a></li><li><a href="#/cotacao">Política de privacidade</a></li></ul></div>
-    <div><h4>Contato</h4><ul><li><a href="https://wa.me/5581998449043" target="_blank" rel="noopener">(81) 99844-9043</a></li><li><a href="mailto:comercial@marinhocargo.com">comercial@marinhocargo.com</a></li><li data-gen>CNPJ 00.000.000/0001-00 · RNTRC 000000000</li><li data-gen>Endereço completo · Recife/PE</li></ul></div>
+    <div><h4>Contato</h4><ul><li><a href="https://wa.me/5581998449043" target="_blank" rel="noopener">(81) 99844-9043</a></li><li><a href="mailto:comercial@marinhocargo.com">comercial@marinhocargo.com</a></li><li>CNPJ 21.990.001/0001-09</li><li>Recife/PE</li></ul></div>
   </div>
-  <div class="bt"><span>© 2026 Marinho Cargo. Todos os direitos reservados.</span><span>Mockup de proposta · Agência N4</span></div>
+  <div class="bt"><span>© 2026 Marinho Cargo. Todos os direitos reservados.</span><span>Desenvolvido por Agência N4</span></div>
 </div></footer>
 
 <a class="wa" href="https://wa.me/5581998449043" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6C8 23.4 10 24 12 24c6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg></a>
-<button class="tagtoggle" id="tagToggle">Marcações: ON (T)</button>
 
 <script>
 const IMG={
@@ -353,7 +349,7 @@ const IMG={
 <script>
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
 const br=n=>String(n).replace('.',','), pad2=n=>String(n).padStart(2,'0');
-const TAG='<span class="swap">Foto de banco · trocar</span>';
+const TAG='';
 const I=k=>IMG[k];
 $('#logoImg').src=I('logo');$('#logoFoot').src=I('logo');
 
@@ -371,18 +367,18 @@ const ICON={
 const AR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 const CARGAS=[
- {id:'congelados',nome:'Congeladas',faixa:'−25 °C a −18 °C',min:-25,max:-18,img:'congelados',curto:'Produtos perecíveis congelados, com cadeia do frio contínua.',
-  lead:'Produtos perecíveis congelados, com baú pré-resfriado antes da coleta e temperatura monitorada durante toda a viagem.',prod:'Carnes, aves, pescados e outros perecíveis congelados',ideal:'Frigoríficos, indústrias e distribuidores de alimentos'},
- {id:'refrigerados',nome:'Refrigeradas',faixa:'0 °C a +7 °C',min:0,max:7,img:'resfriados',curto:'Perecíveis resfriados, como carnes, laticínios e embutidos.',
-  lead:'Produtos perecíveis que não podem congelar nem aquecer. Faixa estreita e controle do tempo de porta aberta em cada entrega.',prod:'Carnes resfriadas, laticínios e embutidos',ideal:'Laticínios, atacarejos e redes de varejo'},
- {id:'climatizados',nome:'Climatizadas',faixa:'+15 °C a +25 °C',min:15,max:25,img:'climatizados',curto:'Perecíveis sensíveis ao calor da estrada.',
-  lead:'Ambiente controlado para produtos perecíveis sensíveis ao calor, sem chegar ao frio intenso.',prod:'Chocolates, bebidas e alimentos sensíveis',ideal:'Indústria de alimentos e bebidas'},
+ {id:'congelados',nome:'Congeladas',faixa:'−18 °C a −16 °C',min:-18,max:-16,img:'congelados',curto:'Aves, suínos, pescados, vegetais, polpa de frutas e derivados de leite.',
+  lead:'Produtos perecíveis congelados, com baú pré-resfriado antes da coleta e temperatura monitorada durante toda a viagem.',prod:'Vegetais, aves, polpa de frutas, pescados, derivados de leite e suínos',ideal:'Frigoríficos, indústrias e distribuidores de alimentos'},
+ {id:'refrigerados',nome:'Refrigeradas',faixa:'−4 °C a 0 °C',min:-4,max:0,img:'resfriados',curto:'Laticínios, carne bovina e pescados resfriados.',
+  lead:'Produtos perecíveis que não podem congelar nem aquecer. Faixa estreita e controle do tempo de porta aberta em cada entrega.',prod:'Laticínios, carne bovina e pescados',ideal:'Laticínios, atacarejos e redes de varejo'},
+ {id:'climatizados',nome:'Climatizadas',faixa:'+2 °C a +10 °C',min:2,max:10,img:'climatizados',curto:'Chocolates e frutas in natura.',
+  lead:'Ambiente controlado para produtos perecíveis sensíveis ao calor, sem chegar ao frio intenso.',prod:'Chocolates e frutas in natura',ideal:'Indústrias de alimentos, distribuidores e hortifrútis'},
  {id:'ganchos',nome:'Carga em ganchos',faixa:'0 °C a +7 °C',min:0,max:7,img:'docas',curto:'Carnes penduradas em ganchos, no baú refrigerado.',
   lead:'Transporte de carcaças e peças de carne penduradas em ganchos, sem contato entre as peças, preservando a qualidade durante todo o trajeto.',prod:'Carcaças e peças de carne bovina e suína',ideal:'Frigoríficos, açougues e distribuidores de carne'}
 ];
 const BT={nome:'Bitruck refrigerado',cap:'19 t',pal:'16',tmp:'−25 a +15 °C',eixos:'4',bau:'10,5 m',img:'truck'};
-const CITIES={rec:{n:'Recife',lat:-8.05,lon:-34.88},jpa:{n:'João Pessoa',uf:'PB',lat:-7.12,lon:-34.86,km:120,h:3},cgd:{n:'Campina Grande',uf:'PB',lat:-7.23,lon:-35.88,km:190,h:4},nat:{n:'Natal',uf:'RN',lat:-5.79,lon:-35.21,km:290,h:6},mos:{n:'Mossoró',uf:'RN',lat:-5.19,lon:-37.34,km:560,h:10},for:{n:'Fortaleza',uf:'CE',lat:-3.73,lon:-38.52,km:800,h:14},car:{n:'Caruaru',uf:'PE',lat:-8.28,lon:-35.97,km:135,h:3},pet:{n:'Petrolina',uf:'PE',lat:-9.39,lon:-40.5,km:720,h:12},jua:{n:'Juazeiro do Norte',uf:'CE',lat:-7.21,lon:-39.31,km:640,h:11},mcz:{n:'Maceió',uf:'AL',lat:-9.67,lon:-35.74,km:285,h:5},aju:{n:'Aracaju',uf:'SE',lat:-10.91,lon:-37.07,km:500,h:9},ssa:{n:'Salvador',uf:'BA',lat:-12.97,lon:-38.5,km:840,h:15},fsa:{n:'Feira de Santana',uf:'BA',lat:-12.27,lon:-38.97,km:740,h:13},the:{n:'Teresina',uf:'PI',lat:-5.09,lon:-42.8,km:1140,h:20},slz:{n:'São Luís',uf:'MA',lat:-2.53,lon:-44.3,km:1570,h:27},pmw:{n:'Palmas',uf:'TO',lat:-10.18,lon:-48.33,km:1950,h:34}};
-const CORR=[{n:'Litoral Norte',c:['jpa','nat','for'],d:'Paraíba, Rio Grande do Norte e Ceará.'},{n:'Litoral Sul',c:['mcz','aju','ssa'],d:'Alagoas, Sergipe e Bahia.'},{n:'Agreste e Sertão',c:['car','cgd','jua','pet','fsa','mos'],d:'Interior de Pernambuco, Paraíba, Ceará e Bahia.'},{n:'Norte-Nordeste e Tocantins',c:['the','slz','pmw'],d:'Piauí, Maranhão e Tocantins, sob programação.'}];
+const CITIES={rec:{n:'Recife',lat:-8.05,lon:-34.88},jpa:{n:'João Pessoa',uf:'PB',lat:-7.12,lon:-34.86,km:120,h:3},cgd:{n:'Campina Grande',uf:'PB',lat:-7.23,lon:-35.88,km:190,h:4},nat:{n:'Natal',uf:'RN',lat:-5.79,lon:-35.21,km:290,h:6},mos:{n:'Mossoró',uf:'RN',lat:-5.19,lon:-37.34,km:560,h:10},for:{n:'Fortaleza',uf:'CE',lat:-3.73,lon:-38.52,km:800,h:14},car:{n:'Caruaru',uf:'PE',lat:-8.28,lon:-35.97,km:135,h:3},pet:{n:'Petrolina',uf:'PE',lat:-9.39,lon:-40.5,km:720,h:12},jua:{n:'Juazeiro do Norte',uf:'CE',lat:-7.21,lon:-39.31,km:640,h:11},mcz:{n:'Maceió',uf:'AL',lat:-9.67,lon:-35.74,km:285,h:5},aju:{n:'Aracaju',uf:'SE',lat:-10.91,lon:-37.07,km:500,h:9},ssa:{n:'Salvador',uf:'BA',lat:-12.97,lon:-38.5,km:840,h:15},fsa:{n:'Feira de Santana',uf:'BA',lat:-12.27,lon:-38.97,km:740,h:13},the:{n:'Teresina',uf:'PI',lat:-5.09,lon:-42.8,km:1140,h:20},slz:{n:'São Luís',uf:'MA',lat:-2.53,lon:-44.3,km:1570,h:27},pmw:{n:'Palmas',uf:'TO',lat:-10.18,lon:-48.33,km:1950,h:34},bel:{n:'Belém',uf:'PA',lat:-1.46,lon:-48.49,km:2100,h:36}};
+const CORR=[{n:'Litoral Norte',c:['jpa','nat','for'],d:'Paraíba, Rio Grande do Norte e Ceará.'},{n:'Litoral Sul',c:['mcz','aju','ssa'],d:'Alagoas, Sergipe e Bahia.'},{n:'Agreste e Sertão',c:['car','cgd','jua','pet','fsa','mos'],d:'Interior de Pernambuco, Paraíba, Ceará e Bahia.'},{n:'Norte e Nordeste',c:['the','slz','bel','pmw'],d:'Piauí, Maranhão, Pará e Tocantins, sob programação.'}];
 
 /* ============ TEMPLATES ============ */
 const T={};
@@ -405,7 +401,7 @@ T.home=()=>`
     <div class="go"><button class="btn red" type="submit">Cotar agora ${AR}</button></div>
   </form>
   <div class="diffs">
-    ${[['truck','Carga fechada','Baú frigorífico dedicado'],['pin','Rastreamento','Carga monitorada 24h'],['clock','Atendimento 24h','Todos os dias'],['snow','Cadeia do frio','De −25 °C a +25 °C']].map((d,i)=>`<div class="diff rv"><div class="ic">${ICON[d[0]]}</div><div><b>${d[1]}</b><span>${d[2]}</span></div></div>`).join('')}
+    ${[['truck','Carga fechada','Baú frigorífico dedicado'],['pin','Rastreamento','Carga monitorada 24h'],['clock','Atendimento 24h','Todos os dias'],['snow','Cadeia do frio','De −18 °C a +10 °C']].map((d,i)=>`<div class="diff rv"><div class="ic">${ICON[d[0]]}</div><div><b>${d[1]}</b><span>${d[2]}</span></div></div>`).join('')}
   </div>
 </div></section>
 
@@ -414,8 +410,13 @@ T.home=()=>`
   <div class="cards">${CARGAS.map(c=>`<a class="card-c rv" href="#/cargas/${c.id}"><div class="im"><img src="${I(c.img)}" alt="">${TAG}<span class="badge">${c.faixa}</span></div><div class="bd"><h3>${c.nome}</h3><p>${c.curto}</p><span class="link">Saiba mais ${AR.replace('<svg','<svg width="16"')}</span></div></a>`).join('')}</div>
 </div></section>
 
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sh"><div><div class="kick rv">Clientes</div><h2 class="rv">Quem confia na Marinho Cargo</h2></div><p class="rv">Empresas que contam com a nossa operação para transportar seus produtos perecíveis.</p></div>
+  <div class="clients">${[['canaa','Frutas Canaã'],['seara','Seara'],['masterboi','Masterboi']].map(c=>`<div class="rv"><img src="assets/img/cliente-${c[0]}.png" alt="${c[1]}" loading="lazy"></div>`).join('')}</div>
+</div></section>
+
 <section class="sec gray"><div class="wrap split">
-  <div class="ph rv" data-parbox><img src="${I('lateral')}" alt=""><span class="swap">Substituir por foto real da frota / família</span></div>
+  <div class="ph rv" data-parbox><img src="${I('lateral')}" alt=""></div>
   <div>
     <div class="kick rv">Quem somos</div>
     <h2 class="rv">Tradição e confiança em movimento</h2>
@@ -428,14 +429,13 @@ T.home=()=>`
 
 <section class="sec"><div class="wrap split">
   <div>
-    <div class="kick rv">Nosso veículo</div>
-    <h2 class="rv">Bitruck refrigerado, em carga fechada</h2>
-    <p class="rv">Toda a operação é feita com bitrucks de baú frigorífico fechado, dedicados à sua carga, com controle de temperatura e rastreamento durante todo o trajeto.</p>
-    <div class="specs rv" data-gen style="margin:24px 0"><div><small>Capacidade</small><b>${BT.cap}</b></div><div><small>Paletes PBR</small><b>${BT.pal}</b></div><div><small>Temperatura</small><b style="font-size:16px">${BT.tmp}</b></div><div><small>Eixos</small><b>${BT.eixos}</b></div><div><small>Baú</small><b>${BT.bau}</b></div><div><small>Ganchos</small><b>Sim</b></div></div>
-    <ul class="checks rv" style="margin-bottom:26px"><li><i>✓</i><div><b>Carga fechada e dedicada</b><span>Veículo exclusivo para a sua carga, do embarque à entrega.</span></div></li><li><i>✓</i><div><b>Preparado para ganchos</b><span>Transporte de carnes penduradas, sem contato entre as peças.</span></div></li></ul>
+    <div class="kick rv">Nossa frota</div>
+    <h2 class="rv">Veículos refrigerados, em carga fechada</h2>
+    <p class="rv">Operamos com veículos de baú frigorífico fechado, dedicados à sua carga, com controle de temperatura e rastreamento durante todo o trajeto.</p>
+    <ul class="checks rv" style="margin:24px 0 26px"><li><i>✓</i><div><b>Monitoramento 24h</b><span>Rastreamento e acompanhamento da temperatura do embarque à entrega.</span></div></li><li><i>✓</i><div><b>Carga fechada e dedicada</b><span>Veículo exclusivo para a sua carga, do embarque à entrega.</span></div></li><li><i>✓</i><div><b>Preparado para ganchos</b><span>Transporte de carnes penduradas, sem contato entre as peças.</span></div></li></ul>
     <a class="btn red rv" href="#/cotacao">Solicitar cotação ${AR}</a>
   </div>
-  <div class="ph rv" data-parbox><img src="${I(BT.img)}" alt=""><span class="swap">Foto de banco · trocar por bitruck da Marinho</span></div>
+  <div class="ph rv" data-parbox><img src="${I(BT.img)}" alt=""></div>
 </div></section>
 
 <section class="sec gray" style="padding-top:0;background:linear-gradient(#fff 50%,var(--bg-2) 50%)"><div class="wrap">
@@ -451,37 +451,37 @@ T.cargas=()=>banner('truck','Tipos de carga','Tipos de carga','Transporte dedica
   <div>
     <div class="kick rv">${c.id==='ganchos'?'Carga fechada · ganchos':'Carga fechada · cadeia do frio'}</div>
     <h2 class="rv">${c.nome}</h2>
-    <p class="lead rv" data-gen>${c.lead}</p>
+    <p class="lead rv">${c.lead}</p>
     ${c.min===null?'':`<div class="scale rv"><div class="top"><span>Faixa de temperatura</span><b>${c.faixa}</b></div><div class="sc"><i style="left:${p(c.min)}%;width:${p(c.max)-p(c.min)}%"></i></div><div class="tk"><span>−30 °C</span><span>0 °C</span><span>+30 °C</span></div></div>`}
-    <ul class="kv rv"><li><span>Produtos</span><span data-gen>${c.prod}</span></li><li><span>Veículo</span><span>Bitruck refrigerado em carga fechada</span></li><li><span>Ideal para</span><span data-gen>${c.ideal}</span></li></ul>
+    <ul class="kv rv"><li><span>Produtos</span><span>${c.prod}</span></li><li><span>Transporte</span><span>Veículos refrigerados em carga fechada</span></li><li><span>Ideal para</span><span>${c.ideal}</span></li></ul>
     <a class="btn red rv" href="#/cotacao?carga=${c.id}">Cotar ${c.nome.toLowerCase()} ${AR}</a>
   </div></article>`;}).join('')}</div></section>`;
 
-T.rotas=()=>banner('lateral','Rotas','Rotas e cobertura','Base em Recife, com saídas para as capitais e o interior do Nordeste e para o Tocantins. Rotas recorrentes ou sob demanda.')+
+T.rotas=()=>banner('lateral','Rotas','Rotas e cobertura','Base em Recife, com saídas para as capitais e o interior do Nordeste, Pará e Tocantins. Rotas recorrentes ou sob demanda.')+
 `<section class="rmap" id="rmap"><div class="wrap grid">
   <div><div class="kick">Corredores</div><h2 style="font-size:clamp(28px,3.2vw,42px);margin-top:12px">Onde a Marinho Cargo roda</h2>
-    <ul class="corr" id="corr">${CORR.map((c,i)=>`<li data-i="${i}"><div class="t"><b>${c.n}</b><span>${c.c.length} destinos</span></div><p data-gen>${c.d}</p></li>`).join('')}</ul></div>
-  <div class="mapbox"><svg id="map" viewBox="0 0 1000 760"></svg><span class="swap" style="left:auto;right:12px">Rotas ilustrativas · validar com a operação</span></div>
+    <ul class="corr" id="corr">${CORR.map((c,i)=>`<li data-i="${i}"><div class="t"><b>${c.n}</b><span>${c.c.length} destinos</span></div><p>${c.d}</p></li>`).join('')}</ul></div>
+  <div class="mapbox"><svg id="map" viewBox="0 0 1000 760"></svg></div>
 </div></section>
 <section class="sec gray"><div class="wrap split">
   <div><div class="kick rv">Monitoramento em rota</div><h2 class="rv">Temperatura estável do início ao fim</h2>
     <p class="rv">Durante toda a viagem, a posição e a temperatura do baú ficam sob vigilância. Você acompanha a carga pelo portal de rastreamento.</p>
     <a class="btn navy rv" href="https://portal.sascar.com.br/PortalSascar/#/" target="_blank" rel="noopener">Rastrear minha carga ↗</a></div>
-  <div class="chart rv"><div class="ch"><span>Recife → Salvador · Congelados</span><span>● Setpoint −18 °C</span></div><svg id="chart" viewBox="0 0 800 300"></svg><span class="swap" style="top:auto;bottom:12px">Dados ilustrativos</span></div>
+  <div class="chart rv"><div class="ch"><span>Recife → Salvador · Congelados</span><span>● Setpoint −18 °C</span></div><svg id="chart" viewBox="0 0 800 300"></svg></div>
 </div></section>`;
 
 T.sobre=()=>banner('docas','Sobre','Tradição e confiança em movimento','Uma empresa recifense em que cada entrega carrega a história e o compromisso de uma família.')+
 `<section class="sec"><div class="wrap split">
-  <div class="ph rv" data-parbox><img src="${I('motorista')}" alt=""><span class="swap">Substituir por foto real: Otávio + Irmãs Marinho</span></div>
+  <div class="ph rv" data-parbox><img src="${I('truck')}" alt=""></div>
   <div><div class="kick rv">Nossa história</div><h2 class="rv">Da boleia à gestão</h2>
-  <p class="rv">A história da Marinho Cargo começou nas longas estradas do Brasil, a bordo do caminhão de Otávio Marinho. Por anos, ele construiu uma reputação baseada na confiança, prestando serviços essenciais a grandes empresas.</p>
-  <p class="rv">Em 2011, essa dedicação virou empresa. Hoje o legado segue firme e é conduzido também por suas filhas, as Irmãs Marinho, que unem a tradição e o conhecimento técnico do pai a uma nova energia e uma visão moderna de logística e atendimento.</p></div>
+  <p class="rv">Seu Otávio começou a vida ainda menino, trabalhando ao lado do pai. Aos 16 anos, perdeu o pai e continuou o que ele deixou. Em 1982, abriu o próprio comércio e rodou muita estrada aprendendo o ofício, construindo uma reputação baseada na confiança.</p>
+  <p class="rv">Em 2011, nasceu a Marinho Cargo. Anos depois, a estrada chamou as filhas: a Kassiana chegou primeiro e até hoje aprende com a experiência do pai; depois veio a Kassandra, para somar à equipe e à família. Pai e filhas na mesma estrada, com trabalho e honestidade.</p></div>
 </div>
 <div class="wrap"><div class="tl" id="tl"><i class="fill" id="tlF"></i>
-  <div class="rv"><div class="y" data-gen>Anos 2000</div><b>Na estrada</b><p>Otávio atende grandes empresas com o próprio caminhão.</p></div>
+  <div class="rv"><div class="y">Desde menino</div><b>Na estrada</b><p>Otávio aprende o ofício trabalhando ao lado do pai.</p></div>
+  <div class="rv"><div class="y">1982</div><b>Negócio próprio</b><p>Otávio abre o próprio comércio e roda muita estrada.</p></div>
   <div class="rv"><div class="y">2011</div><b>Fundação</b><p>Nasce a Marinho Cargo, em Recife.</p></div>
-  <div class="rv"><div class="y" data-gen>20XX</div><b>Cadeia do frio</b><p data-gen>Especialização em produtos perecíveis e cadeia do frio.</p></div>
-  <div class="rv"><div class="y">Hoje</div><b>Irmãs Marinho</b><p>Nova geração, tecnologia e atendimento 24h.</p></div>
+    <div class="rv"><div class="y">Hoje</div><b>Pai e filhas</b><p>Kassiana e Kassandra somam à família e à equipe, com atendimento 24h.</p></div>
 </div></div></section>
 <section class="sec gray"><div class="wrap">
   <div class="sh"><div><div class="kick rv">O que nos move</div><h2 class="rv">Nossos compromissos</h2></div></div>
@@ -489,18 +489,20 @@ T.sobre=()=>banner('docas','Sobre','Tradição e confiança em movimento','Uma e
 </div></section>`;
 
 const fld=(l,a='')=>`<div class="fld ${a.includes('full')?'full':''}"><label>${l}</label>${a.includes('area')?'<textarea rows="3"></textarea>':`<input ${a.includes('req')?'required':''} ${a.includes('val:')?`value="${a.split('val:')[1]}"`:''}>`}</div>`;
-const sent='<div class="sent"><b>Recebido!</b><p>Mockup: no site final, o envio chega no e-mail comercial e no CRM, com aviso no WhatsApp da equipe.</p></div>';
+const sentQ='<div class="sent" role="status"><b>Solicitação enviada!</b><p>Obrigado pelo contato. Nossa equipe comercial vai analisar os dados da sua carga e retornar em breve com a proposta, pelo WhatsApp ou e-mail informado.</p><p style="margin-top:14px">Precisa de urgência? <a href="https://wa.me/5581998449043" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700">Fale agora pelo WhatsApp</a></p></div>';
+const sentA='<div class="sent" role="status"><b>Cadastro enviado!</b><p>Obrigado pelo interesse em ser agregado Marinho Cargo. Nossa equipe vai analisar seus dados e entrar em contato pelo WhatsApp informado.</p></div>';
+const FORM_TO='comercial@marinhocargo.com';
 
 T.agregado=()=>banner('lateral','Seja agregado','Seja um agregado Marinho Cargo','O caminhoneiro agregado é dono do seu veículo e presta serviços para uma transportadora. Venha rodar com uma empresa fundada por um caminhoneiro.')+
 `<section class="sec"><div class="wrap fwrap">
   <div><div class="kick rv">Por que agregar</div><h2 class="rv" style="font-size:clamp(28px,3vw,40px);margin-top:12px">Carga, respeito e parceria</h2>
-    <ul class="checks" data-gen>${[['Frete com regularidade','Rotas recorrentes com clientes consolidados'],['Pagamento combinado antes','Condições claras antes de cada viagem'],['Suporte 24h','Equipe disponível durante toda a viagem'],['Requisitos','Veículo em dia, RNTRC ativo e CNH compatível']].map(c=>`<li class="rv"><i>✓</i><div><b>${c[0]}</b><span>${c[1]}</span></div></li>`).join('')}</ul></div>
-  <div class="form rv"><form><h3>Cadastro de agregado</h3><p class="sub">Leva 2 minutos. Nossa equipe retorna pelo WhatsApp.</p>
+    <ul class="checks">${[['Frete com regularidade','Rotas recorrentes com clientes consolidados'],['Pagamento combinado antes','Condições claras antes de cada viagem'],['Suporte 24h','Equipe disponível durante toda a viagem'],['Requisitos','Veículo em dia, RNTRC ativo e CNH compatível']].map(c=>`<li class="rv"><i>✓</i><div><b>${c[0]}</b><span>${c[1]}</span></div></li>`).join('')}</ul></div>
+  <div class="form rv"><form data-kind="Cadastro de agregado"><h3>Cadastro de agregado</h3><p class="sub">Leva 2 minutos. Nossa equipe retorna pelo WhatsApp.</p>
     <div class="fg">${fld('Nome completo *','req')}${fld('WhatsApp *','req')}${fld('E-mail')}${fld('CPF')}
     <div class="fld full"><label>Tipo de veículo *</label><div class="opts">${['VUC / 3/4','Toco','Truck','Cavalo + carreta'].map((v,i)=>`<button type="button" class="opt ${i==2?'on':''}">${v}</button>`).join('')}</div></div>
     ${fld('Modelo do veículo *','req')}${fld('Ano *','req')}${fld('Placa *','req')}<div class="fld"><label>Implemento</label><select><option>Baú refrigerado</option><option>Baú seco</option><option>Sider</option><option>Outro</option></select></div>
     <label class="lgpd"><input type="checkbox" required> Autorizo o uso dos meus dados para análise de cadastro, conforme a Política de Privacidade (LGPD).</label>
-    <div class="full"><button class="btn red" type="submit">Enviar cadastro ${AR}</button></div></div></form>${sent}</div>
+    <div class="full"><button class="btn red" type="submit">Enviar cadastro ${AR}</button></div></div><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"><p class="ferr" style="display:none;color:#B3261E;font-size:14px;margin-top:12px"></p></form>${sentA}</div>
 </div></section>`;
 
 T.cotacao=(q)=>banner('docas','Cotação','Solicite sua cotação','Conte o que precisa transportar e receba uma proposta sob medida.')+
@@ -510,16 +512,15 @@ T.cotacao=(q)=>banner('docas','Cotação','Solicite sua cotação','Conte o que 
       <a class="rv" href="https://wa.me/5581998449043" target="_blank" rel="noopener"><span class="ic">${ICON.phone}</span><span><b>(81) 99844-9043</b><small>WhatsApp comercial</small></span></a>
       <a class="rv" href="mailto:comercial@marinhocargo.com"><span class="ic">${ICON.mail}</span><span><b>comercial@marinhocargo.com</b><small>Propostas e documentos</small></span></a>
       <a class="rv" href="https://portal.sascar.com.br/PortalSascar/#/" target="_blank" rel="noopener"><span class="ic">${ICON.pin}</span><span><b>Rastrear carga</b><small>Portal Sascar</small></span></a>
-      <div class="rv" data-gen><span class="ic">${ICON.truck}</span><span><b>Recife / PE</b><small>Endereço completo da base</small></span></div>
     </div></div>
-  <div class="form rv"><form><h3>Dados da carga</h3><p class="sub">Quanto mais detalhes, mais precisa a proposta.</p>
+  <div class="form rv"><form data-kind="Solicitação de cotação"><h3>Dados da carga</h3><p class="sub">Quanto mais detalhes, mais precisa a proposta.</p>
     <div class="fg">${fld('Nome *','req')}${fld('Empresa *','req')}${fld('E-mail corporativo *','req')}${fld('WhatsApp *','req')}
     <div class="fld full"><label>Tipo de carga *</label><div class="opts">${CARGAS.map(c=>`<button type="button" class="opt ${c.id===(q.carga||'congelados')?'on':''}">${c.nome}</button>`).join('')}</div></div>
     ${fld('Origem *','req'+(q.o?' val:'+q.o:''))}${fld('Destino *','req'+(q.d?' val:'+q.d:''))}${fld('Paletes ou peso',q.pal?'val:'+q.pal+' paletes':'')}
     <div class="fld"><label>Frequência</label><select><option>Viagem única</option><option>Semanal</option><option>Quinzenal</option><option>Mensal</option></select></div>
     ${fld('Observações','full area')}
     <label class="lgpd"><input type="checkbox" required> Autorizo o uso dos dados para retorno comercial, conforme a Política de Privacidade (LGPD).</label>
-    <div class="full"><button class="btn red" type="submit">Enviar solicitação ${AR}</button></div></div></form>${sent}</div>
+    <div class="full"><button class="btn red" type="submit">Enviar solicitação ${AR}</button></div></div><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"><p class="ferr" style="display:none;color:#B3261E;font-size:14px;margin-top:12px"></p></form>${sentQ}</div>
 </div></section>`;
 
 /* ============ APP ============ */
@@ -563,13 +564,36 @@ function anim(pg){
   if(pg==='sobre') gsap.to('#tlF',{scaleX:1,ease:'none',scrollTrigger:{trigger:'#tl',start:'top 85%',end:'top 45%',scrub:true}});
   if(pg==='rotas'){mapAnim(true);chartAnim(true);}
 }
+async function sendLead(f){
+  const btn=f.querySelector('button[type=submit]'),err=f.querySelector('.ferr'),txt=btn.innerHTML;
+  if(f.querySelector('[name=_honey]').value)return;
+  const data={};
+  f.querySelectorAll('.fld').forEach(fl=>{const l=(fl.querySelector('label')||{}).textContent;if(!l)return;const k=l.replace('*','').trim();
+    const o=fl.querySelector('.opt.on');const el=fl.querySelector('input,select,textarea');const v=o?o.textContent.trim():(el?el.value.trim():'');if(v)data[k]=v;});
+  const kind=f.dataset.kind||'Contato pelo site';
+  data._subject=kind+' · '+(data['Empresa']||data['Nome completo']||data['Nome']||'Site Marinho Cargo');
+  data._template='table';data._captcha='false';
+  if(data['E-mail corporativo']||data['E-mail'])data._replyto=data['E-mail corporativo']||data['E-mail'];
+  data['Origem do lead']='Site marinhocargo.com · '+kind;
+  btn.disabled=true;btn.innerHTML='Enviando...';err.style.display='none';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+FORM_TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)==='false')throw new Error(j.message||'erro');
+    f.style.display='none';f.parentNode.querySelector('.sent').classList.add('on');
+    f.parentNode.scrollIntoView({behavior:'smooth',block:'center'});
+  }catch(e){
+    err.innerHTML='Não foi possível enviar agora. Tente novamente ou fale com a gente pelo <a href="https://wa.me/5581998449043" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">WhatsApp (81) 99844-9043</a>.';
+    err.style.display='block';btn.disabled=false;btn.innerHTML=txt;
+  }
+}
 function bind(pg){
-  $$('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();if(f.id==='quickF'){location.hash='#/cotacao?carga='+$('#qkC').value+'&o='+encodeURIComponent(f.querySelectorAll('input')[0].value)+'&d='+encodeURIComponent(f.querySelectorAll('input')[1].value);return;}f.style.display='none';f.parentNode.querySelector('.sent').classList.add('on');});
+  $$('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();if(f.id==='quickF'){location.hash='#/cotacao?carga='+$('#qkC').value+'&o='+encodeURIComponent(f.querySelectorAll('input')[0].value)+'&d='+encodeURIComponent(f.querySelectorAll('input')[1].value);return;}sendLead(f);});
   $$('.form .opts').forEach(o=>o.onclick=e=>{const b=e.target.closest('.opt');if(b)$$('.opt',o).forEach(x=>x.classList.toggle('on',x===b));});
   if(pg==='rotas'&&!hasG){mapAnim(false);chartAnim(false);}
 }
 function mapAnim(anim){
-  const svg=$('#map'),W=1000,H=760;const px=lon=>50+(lon+49.5)/16.3*(W-100),py=lat=>40+(-1.8-lat)/12.4*(H-80);
+  const svg=$('#map'),W=1000,H=760;const px=lon=>50+(lon+49.5)/16.3*(W-100),py=lat=>40+(-0.8-lat)/13.4*(H-80);
   const R=CITIES.rec,rx=px(R.lon),ry=py(R.lat);let g='';
   for(let lon=-48;lon<=-35;lon+=3)g+=`<line x1="${px(lon)}" x2="${px(lon)}" y1="20" y2="${H-20}" stroke="#EEF1F6"/>`;
   for(let lat=-3;lat>=-13;lat-=3)g+=`<line y1="${py(lat)}" y2="${py(lat)}" x1="20" x2="${W-20}" stroke="#EEF1F6"/>`;
@@ -597,9 +621,6 @@ function chartAnim(anim){
   svg.innerHTML=g;const p=$('#cl'),L=p.getTotalLength();p.style.strokeDasharray=L;
   if(anim){p.style.strokeDashoffset=L;gsap.to(p,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:svg,start:'top 85%',end:'bottom 50%',scrub:true}});}
 }
-function toggleTags(){document.body.classList.toggle('tags');$('#tagToggle').textContent='Marcações: '+(document.body.classList.contains('tags')?'ON':'OFF')+' (T)';}
-$('#tagToggle').onclick=toggleTags;
-addEventListener('keydown',e=>{if((e.key==='t'||e.key==='T')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))toggleTags();});
 $('#burger').onclick=()=>$('#hdr').classList.toggle('open');
 render();
 </script>

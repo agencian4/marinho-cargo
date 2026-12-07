@@ -14,7 +14,7 @@ Site estático (HTML, CSS e JS puros), sem etapa de build.
 4. Deploy.
 
 ## Antes de ir ao ar
-- Ocultar as marcações de conteúdo (botão "Marcações" / tecla T) ou removê-las do código.
+
 - Trocar fotos de banco pelas fotos reais da frota e da família Marinho.
-- Preencher CNPJ, RNTRC e endereço no rodapé.
-- Conectar os formulários (cotação e agregado) a um serviço de envio (e-mail/CRM).
+- Incluir RNTRC e endereço completo no rodapé, se desejado.
+- Formulários enviam para comercial@marinhocargo.com via FormSubmit. No primeiro envio, chega um e-mail de ativação nessa caixa: clique em "Activate Form" uma única vez.
